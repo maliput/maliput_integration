@@ -100,6 +100,18 @@ double MeasureLoadTime(MaliputImplementation maliput_implementation,
 }
 
 int Main(int argc, char* argv[]) {
+  static constexpr const char* kUsageMessage = R"*(
+Measure the mean time to load a road network over one or more runs.
+
+Choose a backend with --maliput_backend. Use --xodr_file_path for malidrive,
+--yaml_file for multilane or --num_lanes for dragway. Set --iterations to the
+number of loads (at least one) and use --log_level=info to see the result.
+
+Example
+
+maliput_measure_load_time --maliput_backend=dragway --num_lanes=3 --iterations=5 --log_level=info
+)*";
+  gflags::SetUsageMessage(kUsageMessage);
   gflags::ParseCommandLineFlags(&argc, &argv, true);
   maliput::common::set_log_level(FLAGS_log_level);
 

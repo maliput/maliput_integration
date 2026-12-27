@@ -45,7 +45,7 @@
 ///         -intersection_book_file
 /// 2. Comments about the config_file:
 ///      i - It should have a valid xodr_file only when malidrive backend is selected.
-///     ii - If a xodr_file_path(gflag) is provided then the xodr file path described in the config_file is discarded.
+///     ii - With config_file, malidrive and multilane read the map path from that file instead of the command line.
 /// 3. The log level could be setted by: -log_level.
 
 #include <cmath>
@@ -283,6 +283,19 @@ bool ResolveConfigFields(const MaliputImplementation& maliput_implementation, co
 }
 
 int main(int argc, char* argv[]) {
+  static constexpr const char* kUsageMessage = R"*(
+Find routes between two waypoints and print the lane IDs and longitudinal ranges as YAML.
+
+Choose a backend with --maliput_backend. Use --xodr_file_path for malidrive or --yaml_file for multilane.
+Set --start_waypoint and --end_waypoint to '{x,y,z}' in meters. Use --max_length to limit the total
+length of intermediate lanes in meters. Alternatively, supply the map, waypoints and length limit
+in a YAML file with --config_file.
+
+Example
+
+maliput_derive_lane_s_routes --maliput_backend=dragway --start_waypoint='{1,-1,0}' --end_waypoint='{9,-1,0}'
+)*";
+  gflags::SetUsageMessage(kUsageMessage);
   gflags::ParseCommandLineFlags(&argc, &argv, true);
 
   maliput::common::set_log_level(FLAGS_log_level);

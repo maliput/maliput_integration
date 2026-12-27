@@ -167,6 +167,24 @@ void PrintPhaseRingsCurrentStates(maliput::api::RoadNetwork* rn) {
 }
 
 int Main(int argc, char* argv[]) {
+  static constexpr const char* kUsageMessage = R"*(
+Print static road rules, then show how phases, rule states and traffic lights change over time.
+
+Select the backend with --maliput_backend. For malidrive, pass the map with --xodr_file_path
+and supply the rule and traffic light data as shown below. Set --phase_duration to the time
+between phase changes and --timeout to the total run time, both in seconds.
+
+Example
+
+maliput_dynamic_environment --maliput_backend=malidrive --phase_duration=1 --timeout=2 \
+    --xodr_file_path=SingleRoadPedestrianCrosswalk.xodr \
+    --road_rule_book_file=SingleRoadPedestrianCrosswalk.yaml \
+    --traffic_light_book_file=SingleRoadPedestrianCrosswalk.yaml \
+    --rule_registry_file=SingleRoadPedestrianCrosswalk.yaml \
+    --phase_ring_book_file=SingleRoadPedestrianCrosswalk.yaml \
+    --intersection_book_file=SingleRoadPedestrianCrosswalk.yaml
+)*";
+  gflags::SetUsageMessage(kUsageMessage);
   gflags::ParseCommandLineFlags(&argc, &argv, true);
   common::set_log_level(FLAGS_log_level);
 

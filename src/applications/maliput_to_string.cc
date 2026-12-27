@@ -81,6 +81,19 @@ namespace integration {
 namespace {
 
 int Main(int argc, char* argv[]) {
+  static constexpr const char* kUsageMessage = R"*(
+Print a text description of a road geometry.
+
+Choose a backend with --maliput_backend. Use --xodr_file_path for malidrive,
+--yaml_file for multilane or --num_lanes for dragway. Choose what to print with
+--include_junction_ids, --include_segment_ids, --include_lane_ids and --include_lane_details.
+Use --check_invariants to check the geometry before printing it.
+
+Example
+
+maliput_to_string --maliput_backend=dragway --num_lanes=2 --include_lane_ids --include_lane_details
+)*";
+  gflags::SetUsageMessage(kUsageMessage);
   gflags::ParseCommandLineFlags(&argc, &argv, true);
   maliput::common::set_log_level(FLAGS_log_level);
 
