@@ -44,7 +44,7 @@
 ///       - "maliput_multilane": yaml file path must be provided:
 ///           -yaml_file.
 ///       - "maliput_malidrive": xodr file path must be provided, the tolerances and scale length are optional:
-///           -xodr_file_path, -linear_tolerance, -angular_tolerance, -scale_length.
+///           -opendrive_file, -linear_tolerance, -angular_tolerance, -scale_length.
 ///   2. The application possesses flags to modify the output serialization:
 ///      -include_type_labels, -include_road_geometry_id, -include_junction_ids,
 ///      -include_segment_ids, -include_lane_ids, -include_lane_details.
@@ -103,6 +103,18 @@ namespace integration {
 namespace {
 
 int Main(int argc, char* argv[]) {
+  static constexpr const char* kUsageMessage = R"*(
+Load a road network through a plugin and print a text description of its geometry.
+
+Use --plugin_name to select a loader from MALIPUT_PLUGIN_PATH. Supply --opendrive_file
+for maliput_malidrive, --yaml_file for maliput_multilane or --num_lanes for maliput_dragway.
+Use --include_lane_ids and --include_lane_details to show individual lanes.
+
+Example
+
+maliput_to_string_with_plugin --plugin_name=maliput_dragway --num_lanes=3 --include_lane_ids
+)*";
+  gflags::SetUsageMessage(kUsageMessage);
   gflags::ParseCommandLineFlags(&argc, &argv, true);
   common::set_log_level(FLAGS_log_level);
 
